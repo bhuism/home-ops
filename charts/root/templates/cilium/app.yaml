@@ -25,8 +25,8 @@ spec:
 
         kubeProxyReplacement: true
 
-        routingMode: tunnel
-        tunnelProtocol: geneve
+        routingMode: native
+{{/*        tunnelProtocol: geneve*/}}
 
         loadBalancer:
           mode: snat

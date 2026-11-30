@@ -3,17 +3,9 @@ controllers:
     containers:
       main:
         image:
-          pullPolicy: Always
-          repository: lscr.io/linuxserver/jackett
-          tag: "latest"
-        # securityContext:
-        #   allowPrivilegeEscalation: false
-        #   runAsNonRoot: false
-        #   capabilities:
-        #     drop:
-        #       - ALL
-        #   seccompProfile:
-        #     type: RuntimeDefault
+          pullPolicy: IfNotPresent
+          repository: linuxserver/jackett
+          tag: "0.25.57"
 service:
   main:
     controller: main

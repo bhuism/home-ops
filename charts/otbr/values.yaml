@@ -10,7 +10,7 @@ controllers:
       main:
         image:
           repository: bnutzer/otbr-tcp
-          tag: latest
+          tag: v2-20261123
           pullPolicy: IfNotPresent
         securityContext:
           privileged: true

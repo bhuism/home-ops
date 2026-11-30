@@ -10,30 +10,9 @@ spec:
     namespace: star-arr
   project: default
   source:
-    repoURL: https://github.com/truecharts/public
-    path: charts/stable/bazarr
+    repoURL: https://github.com/bhuism/home-ops.git
+    path: charts/bazarr
     targetRevision: HEAD
-    helm:
-      valuesObject:
-        workload:
-          main:
-            replicas: 1
-        podOptions:
-          defaultAffinity: false
-          nodeSelector:
-        persistence:
-          config:
-            enabled: true
-            type: pvc
-            existingClaim: bazarr-config-pvc
-            mountPath: /config
-          media:
-            enabled: true
-            type: pvc
-            existingClaim: media-pvc
-            mountPath: /media
-          shared:
-            enabled: false
   syncPolicy:
     automated:
       prune: true

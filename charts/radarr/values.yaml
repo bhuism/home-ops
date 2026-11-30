@@ -1,0 +1,92 @@
+defaultPodOptions:
+  automountServiceAccountToken: false
+
+controllers:
+  main:
+    replicas: 1
+    pod:
+      securityContext:
+        fsGroup: 568
+        fsGroupChangePolicy: "OnRootMismatch"
+    containers:
+      main:
+        image:
+          repository: oci.trueforge.org/containerforge/radarr
+          tag: "7.1.0.10948@sha256:c8d6c2d2b92145ee442f9588176a2c15fb36a2547d0adaf72704ee64580bdbfb"
+        env:
+          TZ: "Europe/Amsterdam"
+          RADARR__APP__THEME: "dark"
+          RADARR__AUTH__METHOD: "external"
+          RADARR__AUTH__REQUIRED: "DisabledForLocalAddresses"
+          RADARR__SERVER__PORT: 7878
+        securityContext:
+          runAsUser: 568
+          runAsGroup: 568
+        probes:
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /ping
+                port: 7878
+              initialDelaySeconds: 30
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 5
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /ping
+                port: 7878
+              initialDelaySeconds: 30
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 5
+
+service:
+  main:
+    controller: main
+    type: ClusterIP
+    ports:
+      http:
+        port: 7878
+
+ingress:
+  main:
+    enabled: true
+    className: "nginx-internal"
+    annotations:
+      external-dns.kubernetes.io/target: ingress-internal.impl.nl
+      external-dns.kubernetes.io/cloudflare-proxied: "false"
+      cert-manager.io/cluster-issuer: letsencrypt-production
+      gethomepage.dev/enabled: "true"
+    hosts:
+      - host: radarr.impl.nl
+        paths:
+          - path: /
+            service:
+              identifier: main
+              port: http
+    tls:
+      - secretName: radarr.impl.nl
+        hosts:
+          - radarr.impl.nl
+
+persistence:
+  config:
+    enabled: true
+    existingClaim: radarr-config-pvc
+    advancedMounts:
+      main:
+        main:
+          - path: /config
+  media:
+    enabled: true
+    existingClaim: media-pvc
+    advancedMounts:
+      main:
+        main:
+          - path: /media

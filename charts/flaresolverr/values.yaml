@@ -1,0 +1,44 @@
+defaultPodOptions:
+  automountServiceAccountToken: false
+
+controllers:
+  main:
+    replicas: 1
+    pod:
+      securityContext:
+        fsGroup: 568
+        fsGroupChangePolicy: "OnRootMismatch"
+    containers:
+      main:
+        image:
+          repository: ghcr.io/flaresolverr/flaresolverr
+          tag: "v3.5.2@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767"
+        env:
+          TZ: "Europe/Amsterdam"
+          LOG_LEVEL: "info"
+          BROWSER_TIMEOUT: "120000"
+          PORT: 8191
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1512Mi
+          requests:
+            cpu: 500m
+            memory: 1512Mi
+
+service:
+  main:
+    controller: main
+    type: ClusterIP
+    ports:
+      http:
+        port: 8191
+
+persistence:
+  config:
+    enabled: true
+    existingClaim: flaresolverr-config-pvc
+    advancedMounts:
+      main:
+        main:
+          - path: /config

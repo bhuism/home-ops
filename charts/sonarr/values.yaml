@@ -1,0 +1,92 @@
+defaultPodOptions:
+  automountServiceAccountToken: false
+
+controllers:
+  main:
+    replicas: 1
+    pod:
+      securityContext:
+        fsGroup: 568
+        fsGroupChangePolicy: "OnRootMismatch"
+    containers:
+      main:
+        image:
+          repository: oci.trueforge.org/containerforge/sonarr
+          tag: "5.0.0.3041@sha256:7ee2fd295ea660e5bd6fe4b3baff27fe791c3f8b809c43685566418b596a9e85"
+        env:
+          TZ: "Europe/Amsterdam"
+          SONARR__APP__THEME: "dark"
+          SONARR__AUTH__METHOD: "External"
+          SONARR__AUTH__REQUIRED: "DisabledForLocalAddresses"
+          SONARR__SERVER__PORT: 8989
+        securityContext:
+          runAsUser: 568
+          runAsGroup: 568
+        probes:
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /ping
+                port: 8989
+              initialDelaySeconds: 30
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 5
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /ping
+                port: 8989
+              initialDelaySeconds: 30
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 5
+
+service:
+  main:
+    controller: main
+    type: ClusterIP
+    ports:
+      http:
+        port: 8989
+
+ingress:
+  main:
+    enabled: true
+    className: "nginx-internal"
+    annotations:
+      external-dns.kubernetes.io/target: ingress-internal.impl.nl
+      external-dns.kubernetes.io/cloudflare-proxied: "false"
+      cert-manager.io/cluster-issuer: letsencrypt-production
+      gethomepage.dev/enabled: "true"
+    hosts:
+      - host: sonarr.impl.nl
+        paths:
+          - path: /
+            service:
+              identifier: main
+              port: http
+    tls:
+      - secretName: sonarr.impl.nl
+        hosts:
+          - sonarr.impl.nl
+
+persistence:
+  config:
+    enabled: true
+    existingClaim: sonarr-config-pvc
+    advancedMounts:
+      main:
+        main:
+          - path: /config
+  media:
+    enabled: true
+    existingClaim: media-pvc
+    advancedMounts:
+      main:
+        main:
+          - path: /media

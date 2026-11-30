@@ -1,0 +1,44 @@
+defaultPodOptions:
+  automountServiceAccountToken: false
+
+controllers:
+  main:
+    replicas: 1
+    pod:
+      securityContext:
+        fsGroup: 568
+        fsGroupChangePolicy: "OnRootMismatch"
+    containers:
+      main:
+        image:
+          repository: oci.trueforge.org/containerforge/bazarr
+          tag: "1.6.2@sha256:3497611a529cce41180c65b84f591dad0ffe91d6eb5b0cad6e561ce1bcab6a11"
+        env:
+          TZ: "Europe/Amsterdam"
+        securityContext:
+          runAsUser: 568
+          runAsGroup: 568
+
+service:
+  main:
+    controller: main
+    type: ClusterIP
+    ports:
+      http:
+        port: 6767
+
+persistence:
+  config:
+    enabled: true
+    existingClaim: bazarr-config-pvc
+    advancedMounts:
+      main:
+        main:
+          - path: /config
+  media:
+    enabled: true
+    existingClaim: media-pvc
+    advancedMounts:
+      main:
+        main:
+          - path: /media

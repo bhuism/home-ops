@@ -5,7 +5,7 @@ controllers:
         image:
           repository: linuxserver/openssh-server
           pullPolicy: Always
-          tag: "latest"
+          tag: "10.3_p1-r2-ls245"
         env:
           TZ: "Europe/Amsterdam"
           PUID: 1000

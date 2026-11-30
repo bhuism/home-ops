@@ -1,6 +1,7 @@
 controllers:
   main:
     pod:
+      runtimeClassName: nvidia
       securityContext:
         fsGroup: 568
         fsGroupChangePolicy: "OnRootMismatch"
@@ -16,9 +17,11 @@ controllers:
           limits:
             cpu: 6
             memory: 3Gi
+            nvidia.com/gpu: 1
           requests:
             cpu: 500m
             memory: 1Gi
+            nvidia.com/gpu: 1
         securityContext:
           runAsUser: 568
           runAsGroup: 568
@@ -31,6 +34,8 @@ controllers:
             type: RuntimeDefault
         env:
           TZ: "Europe/Amsterdam"
+          NVIDIA_VISIBLE_DEVICES: "all"
+          NVIDIA_DRIVER_CAPABILITIES: "all"
 service:
   main:
     controller: main

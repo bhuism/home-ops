@@ -26,13 +26,14 @@ spec:
         kubeProxyReplacement: true
 
         routingMode: native
+        ipv4NativeRoutingCIDR: 10.244.0.0/16
 {{/*        tunnelProtocol: geneve*/}}
 
         loadBalancer:
           mode: snat
           acceleration: best-effort
 
-        autoDirectNodeRoutes: false
+        autoDirectNodeRoutes: true
 
         bpf:
           masquerade: true

@@ -43,7 +43,7 @@ data:
             href: https://bmc3.impl.nl
     - Radarr:
         - Radarr:
-            href: httpd://radarr.impl.nl
+            href: https://radarr.impl.nl
             widgets:
               - type: radarr
                 url: http://radarr.star-arr.svc:7878
@@ -74,7 +74,7 @@ data:
                 enableLeechProgress: true
     - Technitium:
         - Technitium:
-            href: https://https://technitium-dnsserver.impl.nl/
+            href: https://technitium-dnsserver.impl.nl/
             widget:
               type: technitium
               url: http://technitium.technitium.svc:80

@@ -19,6 +19,7 @@ spec:
           name: nginx-internal
           replicaCount: 3
           minAvailable: 1
+          revisionHistoryLimit: 1
           ingressClassResource:
             name: nginx-internal
             enabled: true

@@ -15,8 +15,16 @@ spec:
     targetRevision: 1.20.5
     helm:
       values: |
+
+        hubble:
+          ui:
+            enabled: true
+          relay:
+            enabled: true
+
         externalIPs:
           enabled: true
+
         ipam:
           mode: kubernetes
 
@@ -27,7 +35,6 @@ spec:
 
         routingMode: native
         ipv4NativeRoutingCIDR: 10.244.0.0/16
-{{/*        tunnelProtocol: geneve*/}}
 
         loadBalancer:
           mode: snat

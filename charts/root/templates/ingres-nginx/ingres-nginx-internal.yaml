@@ -53,10 +53,10 @@ spec:
               value: "true"
           resources:
             requests:
-              memory: 250Mi
-              cpu: 250m
+              memory: 20Mi
+              cpu: 10m
             limits:
-              memory: 350Mi
+              memory: 100Mi
   syncPolicy:
     automated:
       prune: true

@@ -17,7 +17,16 @@ spec:
       valuesObject:
         fullnameOverride: keycloak
 
-        replicas: 1
+        replicas: 2
+        podDisruptionBudget:
+          maxUnavailable: 1
+        resources:
+          requests:
+            cpu: 100m
+            memory: 768Mi
+          limits:
+            cpu: 1000m
+            memory: 1536Mi
         revisionHistoryLimit: 1
         restartPolicy: Always
 
@@ -49,6 +58,8 @@ spec:
             cert-manager.io/cluster-issuer: letsencrypt-production
             nginx.ingress.kubernetes.io/proxy-buffer-size: "128k" # Prevents big header errors with tokens
             nginx.ingress.kubernetes.io/ssl-redirect: "true"
+            nginx.ingress.kubernetes.io/affinity: "cookie"
+            nginx.ingress.kubernetes.io/affinity-mode: "persistent"
           labels: {}
           rules:
             - host: auth.impl.nl
@@ -75,6 +86,8 @@ spec:
               gethomepage.dev/enabled: "true"
               nginx.ingress.kubernetes.io/proxy-buffer-size: "128k" # Prevents big header errors with tokens
               nginx.ingress.kubernetes.io/ssl-redirect: "true"
+              nginx.ingress.kubernetes.io/affinity: "cookie"
+              nginx.ingress.kubernetes.io/affinity-mode: "persistent"
             labels: {}
             rules:
               - host: keycloak.impl.nl

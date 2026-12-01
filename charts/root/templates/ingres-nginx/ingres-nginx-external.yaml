@@ -36,6 +36,9 @@ spec:
             server-tokens: "false"
             use-forwarded-headers: "true"
             enable-ocsp: "true"
+            upstream-keepalive-connections: "64"
+            upstream-keepalive-requests: "100"
+            upstream-keepalive-timeout: "60"
         defaultBackend:
           enabled: true
           name: defaultbackend

@@ -19,6 +19,21 @@ spec:
         hubble:
           ui:
             enabled: true
+            ingress:
+              enabled: true
+              className: nginx-internal
+              annotations:
+                external-dns.kubernetes.io/target: ingress-internal.impl.nl
+                external-dns.kubernetes.io/cloudflare-proxied: "false"
+                cert-manager.io/cluster-issuer: letsencrypt-production
+                gethomepage.dev/enabled: "true"
+              hosts:
+                - hubble.impl.nl
+              tls:
+                - secretName: hubble.impl.nl
+                  hosts:
+                    - hubble.impl.nl
+
           relay:
             enabled: true
 

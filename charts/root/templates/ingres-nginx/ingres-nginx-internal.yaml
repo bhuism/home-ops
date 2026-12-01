@@ -34,6 +34,9 @@ spec:
               lbipam.cilium.io/ips: "10.10.41.101"
           config:
             proxy-body-size: "8m"
+            server-tokens: "true"
+            use-forwarded-headers: "true"
+            ssl-session-cache: "shared:SSL:10m"
             upstream-keepalive-connections: "64"
             upstream-keepalive-requests: "100"
             upstream-keepalive-timeout: "60"

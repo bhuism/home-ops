@@ -19,6 +19,12 @@ spec:
           enabled: true
         kubeProxy:
           enabled: false
+        kubeScheduler:
+          enabled: false
+        kubeControllerManager:
+          enabled: false
+        kubeEtcd:
+          enabled: false
         grafana:
           assertNoLeakedSecrets: false
           adminPassword: killer

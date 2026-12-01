@@ -15,15 +15,22 @@ spec:
     targetRevision: 28.1.10
     helm:
       valuesObject:
-        resourcesPreset: "medium"
-        auth:
-          rootPassword: killer
+        resourcesPreset: "none"
         primary:
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+            limits:
+              cpu: 2000m
+              memory: 1536Mi
           extraEnvVars:
             - name: MARIADB_INIT_SLEEP_TIME
               value: "15"
           persistence:
             existingClaim: mariadb-pvc
+        auth:
+          rootPassword: killer
   syncPolicy:
     automated:
       prune: true

@@ -113,7 +113,7 @@ spec:
                 spec:
                   resources:
                     requests:
-                      storage: 15Gi
+                      storage: 50Gi
 
         prometheus-node-exporter:
           prometheus:

@@ -15,12 +15,12 @@ controllers:
           tag: "12.4.20261026-211555"
         resources:
           limits:
-            cpu: 6
+            cpu: 4
             memory: 3Gi
             nvidia.com/gpu: 1
           requests:
-            cpu: 500m
-            memory: 1Gi
+            cpu: 3
+            memory: 3Gi
             nvidia.com/gpu: 1
         securityContext:
           runAsUser: 568

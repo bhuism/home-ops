@@ -17,7 +17,7 @@ spec:
       values: |
 
         hubble:
-          eventBufferCapacity: 16384
+          eventBufferCapacity: 16383
           ui:
             enabled: true
             ingress:

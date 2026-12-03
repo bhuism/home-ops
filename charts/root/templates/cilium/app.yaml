@@ -47,6 +47,9 @@ spec:
         l2announcements:
           enabled: true
 
+        bandwidthManager:
+          enabled: true
+
         kubeProxyReplacement: true
 
         routingMode: native

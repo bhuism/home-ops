@@ -113,7 +113,6 @@ spec:
 
         prometheus:
           prometheusSpec:
-            replicas: 0
             serviceMonitorSelectorNilUsesHelmValues: false
             storageSpec:
               volumeClaimTemplate:

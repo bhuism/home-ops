@@ -1,6 +1,6 @@
 #!/bin/sh
 
-kubectl run -i --rm --tty debian2 -n star-arr --overrides='
+kubectl run -i --rm --tty debian2 -n prometheus --overrides='
 {
   "apiVersion": "v1",
       "spec": {
@@ -23,17 +23,7 @@ kubectl run -i --rm --tty debian2 -n star-arr --overrides='
         "volumes": [{
           "name":"media",
           "persistentVolumeClaim":{
-		"claimName": "media-pvc"
-	}
-        },{
-          "name":"download",
-          "persistentVolumeClaim":{
-		"claimName": "download-pvc"
-	}
-        },{
-          "name":"jellyfinconfig",
-          "persistentVolumeClaim":{
-		"claimName": "jellyfin-config-pvc"
+		"claimName": "prometheus-prometheus-kube-prometheus-prometheus-db-prometheus-prometheus-kube-prometheus-prometheus-0"
 	}
         }
         ]

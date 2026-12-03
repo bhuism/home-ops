@@ -28,6 +28,9 @@ spec:
           useExisting: true
           name: influxdb2-v3-pvc
 
+        pdb:
+          create: false
+
         livenessProbe:
           initialDelaySeconds: 10
           timeoutSeconds: 3

@@ -18,6 +18,46 @@ controllers:
           privileged: true
         env:
           TZ: "Europe/Amsterdam"
+        probes:
+          startup:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /web/
+                port: 4859
+              initialDelaySeconds: 10
+              periodSeconds: 5
+              failureThreshold: 30
+              timeoutSeconds: 3
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /web/
+                port: 4859
+              initialDelaySeconds: 15
+              periodSeconds: 10
+              timeoutSeconds: 3
+              failureThreshold: 3
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /web/
+                port: 4859
+              initialDelaySeconds: 10
+              periodSeconds: 10
+              timeoutSeconds: 3
+              failureThreshold: 3
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+          limits:
+            memory: 2Gi
 service:
   main:
     controller: main

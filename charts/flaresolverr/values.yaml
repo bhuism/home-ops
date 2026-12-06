@@ -20,7 +20,7 @@ controllers:
           PORT: 8191
         resources:
           limits:
-            cpu: 500m
+            cpu: 1500m
             memory: 1512Mi
           requests:
             cpu: 500m

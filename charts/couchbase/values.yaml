@@ -21,7 +21,7 @@ controllers:
       chown:
         image:
           repository: alpine
-          tag: "latest"
+          tag: latest
         command: ["chown", "-R", "1000:1000", "/opt/couchbase/var"]
     containers:
       main:

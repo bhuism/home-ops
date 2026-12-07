@@ -33,7 +33,7 @@ controllers:
       api:
         image:
           repository: ghcr.io/bhuism/cardserver/api
-          tag: "latest"
+          tag: latest
           pullPolicy: Always
         probes:
           liveness:
@@ -115,7 +115,7 @@ controllers:
       stream:
         image:
           repository: ghcr.io/bhuism/cardserver/stream
-          tag: "latest"
+          tag: latest
           pullPolicy: Always
         probes:
           liveness:
@@ -192,7 +192,7 @@ controllers:
       stream:
         image:
           repository: ghcr.io/bhuism/cardserver/gameengine
-          tag: "latest"
+          tag: latest
           pullPolicy: Always
         probes:
           liveness:
@@ -269,7 +269,7 @@ controllers:
       stream:
         image:
           repository: ghcr.io/bhuism/cardserver/aiplayer
-          tag: "latest"
+          tag: latest
           pullPolicy: Always
         probes:
           liveness:

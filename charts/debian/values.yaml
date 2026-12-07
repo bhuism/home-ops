@@ -8,7 +8,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/bhuism/openssh-server
-          tag: "latest"
+          tag: latest
           pullPolicy: Always
         env:
           TZ: "Europe/Amsterdam"

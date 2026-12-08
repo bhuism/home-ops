@@ -1,0 +1,294 @@
+controllers:
+  homepage:
+    replicas: 1
+    revisionHistoryLimit: 1
+    strategy: RollingUpdate
+    pod:
+      automountServiceAccountToken: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+    serviceAccount:
+      identifier: homepage
+    containers:
+      homepage:
+        image:
+          repository: ghcr.io/gethomepage/homepage
+          tag: latest
+          pullPolicy: Always
+        env:
+          HOMEPAGE_ALLOWED_HOSTS: www.impl.nl,impl.nl,10.10.41.100
+
+serviceAccount:
+  homepage:
+    enabled: true
+    staticToken: true
+
+rbac:
+  roles:
+    homepage:
+      enabled: true
+      type: ClusterRole
+      annotations:
+        rbac.authorization.kubernetes.io/autoupdate: "true"
+      rules:
+        - apiGroups:
+            - "*"
+          resources:
+            - "*"
+          verbs:
+            - "*"
+        - nonResourceURLs:
+            - "*"
+          verbs:
+            - "*"
+        - apiGroups:
+            - ""
+          resources:
+            - persistentvolumes
+            - namespaces
+            - pods
+            - nodes
+          verbs:
+            - get
+            - list
+        - apiGroups:
+            - extensions
+            - networking.k8s.io
+          resources:
+            - ingresses
+          verbs:
+            - get
+            - list
+        - apiGroups:
+            - traefik.io
+          resources:
+            - ingressroutes
+          verbs:
+            - get
+            - list
+        - apiGroups:
+            - metrics.k8s.io
+          resources:
+            - nodes
+            - pods
+          verbs:
+            - get
+            - list
+        - apiGroups:
+            - apiextensions.k8s.io
+          resources:
+            - customresourcedefinitions
+          verbs:
+            - get
+            - list
+  bindings:
+    homepage:
+      enabled: true
+      type: ClusterRoleBinding
+      roleRef:
+        identifier: homepage
+      subjects:
+        - identifier: homepage
+
+service:
+  homepage:
+    controller: homepage
+    ports:
+      http:
+        port: 3000
+
+ingress:
+  homepage:
+    enabled: true
+    className: nginx-internal
+    annotations:
+      gethomepage.dev/description: Dynamically Detected Homepage
+      gethomepage.dev/enabled: "true"
+      gethomepage.dev/group: Cluster Management
+      gethomepage.dev/icon: homepage.png
+      gethomepage.dev/name: Homepage
+      external-dns.kubernetes.io/target: ingress-internal.impl.nl
+      external-dns.kubernetes.io/cloudflare-proxied: "false"
+      cert-manager.io/cluster-issuer: letsencrypt-production
+    hosts:
+      - host: impl.nl
+        paths:
+          - path: /
+            pathType: Prefix
+            service:
+              identifier: homepage
+              port: http
+    tls:
+      - secretName: impl.nl
+        hosts:
+          - impl.nl
+
+configMaps:
+  config:
+    enabled: true
+    data:
+      kubernetes.yaml: |
+        mode: cluster
+        ingress: true
+      settings.yaml: |
+        title: impl.nl
+        startUrl: https://impl.nl
+        theme: dark
+        headerStyle: clean
+        target: _self
+        disableUpdateCheck: true
+      custom.css: ""
+      custom.js: ""
+      bookmarks.yaml: |
+        - Bookmarks:
+            - Jasmine:
+                - abbr: JM
+                  href: https://jasmine.odee.net
+            - Eleanor:
+                - abbr: EN
+                  href: http://eleanor.odee.net
+      services.yaml: |
+        - Ceph:
+            - ArgoCD:
+                href: https://argocd.ceph.impl.nl
+            - Grafana:
+                href: http://grafana.ceph.impl.nl
+            - Rook:
+                href: https://rook.ceph.impl.nl
+        - Board Management Controller:
+            - bmc1:
+                href: https://bmc1.impl.nl
+            - bmc2:
+                href: https://bmc2.impl.nl
+            - bmc3:
+                href: https://bmc3.impl.nl
+        - Radarr:
+            - Radarr:
+                href: https://radarr.impl.nl
+                widgets:
+                  - type: radarr
+                    url: http://radarr.star-arr.svc:7878
+                    key: b0805bdcdc4545fa9bd888492c2cb49d
+                    enableQueue: true
+        - Gatus:
+            - Gatus:
+                href: https://gatus.impl.nl
+                widgets:
+                  - type: gatus
+                    url: http://gatus.gatus.svc:80
+
+        - Jackett:
+            - Jackett:
+                href: https://jackett.impl.nl
+                widgets:
+                  - type: jackett
+                    url: http://jackett.star-arr.svc:9117
+                    password: killer
+        - qBittorrent:
+            - qBittorrent:
+                href: https://qbittorrent.impl.nl
+                widgets:
+                  - type: qbittorrent
+                    url: http://qbittorrent.star-arr.svc:8080
+                    username: admin
+                    password: killer
+                    enableLeechProgress: true
+        - Technitium:
+            - Technitium:
+                href: https://technitium-dnsserver.impl.nl/
+                widget:
+                  type: technitium
+                  url: http://technitium.technitium.svc:80
+                  key: e15b91f2e5c6855f21e0cec46e250b359dd084381e57e6e66a28439722471dcd
+                  range: LastDay
+        - Hubble:
+            - Hubble:
+                href: https://hubble.impl.nl
+
+        - Headplabe:
+            - Headplane:
+                href: https://headplane.impl.nl/admin/
+      widgets.yaml: |
+        - kubernetes:
+            cluster:
+              show: true
+              cpu: true
+              memory: true
+              showLabel: true
+              label: "cluster"
+            nodes:
+              show: true
+              cpu: true
+              memory: true
+              showLabel: true
+        - resources:
+            backend: resources
+            expanded: true
+            cpu: true
+            memory: true
+      docker.yaml: ""
+
+persistence:
+  config:
+    enabled: true
+    type: configMap
+    identifier: config
+    globalMounts:
+      - path: /app/config/custom.js
+        subPath: custom.js
+      - path: /app/config/custom.css
+        subPath: custom.css
+      - path: /app/config/bookmarks.yaml
+        subPath: bookmarks.yaml
+      - path: /app/config/docker.yaml
+        subPath: docker.yaml
+      - path: /app/config/kubernetes.yaml
+        subPath: kubernetes.yaml
+      - path: /app/config/services.yaml
+        subPath: services.yaml
+      - path: /app/config/settings.yaml
+        subPath: settings.yaml
+      - path: /app/config/widgets.yaml
+        subPath: widgets.yaml
+  logs:
+    enabled: true
+    type: emptyDir
+    globalMounts:
+      - path: /app/config/logs
+
+rawResources:
+  redirect:
+    enabled: true
+    forceRename: www.impl.nl
+    manifest:
+      apiVersion: networking.k8s.io/v1
+      kind: Ingress
+      metadata:
+        namespace: ingress-nginx
+        annotations:
+          nginx.ingress.kubernetes.io/permanent-redirect: https://impl.nl
+          external-dns.kubernetes.io/target: ingress-internal.impl.nl
+          external-dns.kubernetes.io/cloudflare-proxied: "false"
+          cert-manager.io/cluster-issuer: letsencrypt-production
+      spec:
+        ingressClassName: nginx-internal
+        rules:
+          - host: www.impl.nl
+            http:
+              paths:
+                - backend:
+                    service:
+                      name: ingress-nginx-internal-defaultbackend
+                      port:
+                        name: http
+                  path: /
+                  pathType: Prefix
+        tls:
+          - hosts:
+              - www.impl.nl
+            secretName: www.impl.nl
+        defaultBackend:
+          service:
+            name: ingress-nginx-internal-defaultbackend
+            port:
+              name: http

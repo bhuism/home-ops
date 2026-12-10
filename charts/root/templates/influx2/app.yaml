@@ -22,7 +22,15 @@ spec:
           retention_policy: "0s"
           password: "killer2killer"
           token: "jEFGuULYg3N5nQwYMq8hkda95lrcLhOH"
-        
+
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+          limits:
+            cpu: 1000m
+            memory: 1536Mi
+
         persistence:
           enabled: true
           useExisting: true

@@ -19,8 +19,8 @@ controllers:
             memory: 3Gi
             nvidia.com/gpu: 1
           requests:
-            cpu: 3
-            memory: 3Gi
+            cpu: 500m
+            memory: 1Gi
             nvidia.com/gpu: 1
         securityContext:
           runAsUser: 568

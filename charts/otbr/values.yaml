@@ -24,12 +24,33 @@ controllers:
           repository: bnutzer/otbr-tcp
           tag: v2-20261123
           pullPolicy: IfNotPresent
+        command:
+          - /bin/sh
+          - -c
+          - |
+            set -eu
+            IFACE=""
+            for cand in end0.41 enp4s0.41; do
+              if ip link show "$cand" >/dev/null 2>&1; then
+                IFACE="$cand"
+                break
+              fi
+            done
+            if [ -z "$IFACE" ]; then
+              IFACE="$(ip -o link show | awk -F': ' '{print $2}' | cut -d'@' -f1 | grep -E '\.41$' | head -n1 || true)"
+            fi
+            if [ -z "$IFACE" ]; then
+              echo "ERROR: No VLAN 41 backbone interface found on node" >&2
+              exit 1
+            fi
+            export OTBR_BACKBONE_IF="$IFACE"
+            echo "Using OTBR_BACKBONE_IF=$OTBR_BACKBONE_IF"
+            exec /init # or whatever entrypoint bnutzer/otbr-tcp uses if /init is not it
         securityContext:
           privileged: true
         env:
           TZ: "Europe/Amsterdam"
           RCP_HOST: 10.10.20.11
-          OTBR_BACKBONE_IF: "end0.41"
           OTBR_WEB_ENABLE: "1"
 
   otbr-b:
@@ -53,12 +74,34 @@ controllers:
           repository: bnutzer/otbr-tcp
           tag: v2-20261123
           pullPolicy: IfNotPresent
+        command:
+          - /bin/sh
+          - -c
+          - |
+            set -eu
+            IFACE=""
+            for cand in end0.41 enp4s0.41; do
+              if ip link show "$cand" >/dev/null 2>&1; then
+                IFACE="$cand"
+                break
+              fi
+            done
+            if [ -z "$IFACE" ]; then
+              IFACE="$(ip -o link show | awk -F': ' '{print $2}' | cut -d'@' -f1 | grep -E '\.41$' | head -n1 || true)"
+            fi
+            if [ -z "$IFACE" ]; then
+              echo "ERROR: No VLAN 41 backbone interface found on node" >&2
+              exit 1
+            fi
+            export OTBR_BACKBONE_IF="$IFACE"
+            echo "Using OTBR_BACKBONE_IF=$OTBR_BACKBONE_IF"
+            exec /init # or whatever entrypoint bnutzer/otbr-tcp uses if /init is not it
+
         securityContext:
           privileged: true
         env:
           TZ: "Europe/Amsterdam"
           RCP_HOST: 10.10.20.12
-          OTBR_BACKBONE_IF: "end0.41"
           OTBR_WEB_ENABLE: "1"
 
 service:

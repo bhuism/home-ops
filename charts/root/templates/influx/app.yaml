@@ -19,6 +19,13 @@ spec:
           tag: "1.8.10"
         config:
           reporting_disabled: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1Gi
         persistence:
           existingClaim: influx-v3-pvc
         ingress:

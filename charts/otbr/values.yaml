@@ -1,11 +1,23 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s/helm-charts/refs/heads/main/charts/library/common/values.schema.json
-
 defaultPodOptions:
   hostNetwork: true
   dnsPolicy: ClusterFirstWithHostNet
 
 controllers:
-  main:
+  otbr-a:
+    strategy: Recreate
+    pod:
+      labels:
+        app.kubernetes.io/part-of: otbr-mesh
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchExpressions:
+                  - key: app.kubernetes.io/part-of
+                    operator: In
+                    values:
+                      - otbr-mesh
+              topologyKey: kubernetes.io/hostname
     containers:
       main:
         image:
@@ -18,11 +30,40 @@ controllers:
           TZ: "Europe/Amsterdam"
           RCP_HOST: 10.10.20.11
           OTBR_BACKBONE_IF: "end0.41"
-          OTBR_WEB_ENABLE: 1
+          OTBR_WEB_ENABLE: "1"
+
+  otbr-b:
+    strategy: Recreate
+    pod:
+      labels:
+        app.kubernetes.io/part-of: otbr-mesh
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchExpressions:
+                  - key: app.kubernetes.io/part-of
+                    operator: In
+                    values:
+                      - otbr-mesh
+              topologyKey: kubernetes.io/hostname
+    containers:
+      main:
+        image:
+          repository: bnutzer/otbr-tcp
+          tag: v2-20261123
+          pullPolicy: IfNotPresent
+        securityContext:
+          privileged: true
+        env:
+          TZ: "Europe/Amsterdam"
+          RCP_HOST: 10.10.20.12
+          OTBR_BACKBONE_IF: "end0.41"
+          OTBR_WEB_ENABLE: "1"
 
 service:
-  main:
-    controller: main
+  otbr-a:
+    controller: otbr-a
     ports:
       http:
         port: 8080
@@ -30,8 +71,19 @@ service:
       rest:
         port: 8081
         protocol: TCP
+
+  otbr-b:
+    controller: otbr-b
+    ports:
+      http:
+        port: 8080
+        protocol: TCP
+      rest:
+        port: 8081
+        protocol: TCP
+
 ingress:
-  main:
+  otbr-a:
     enabled: true
     className: nginx-internal
     annotations:
@@ -40,21 +92,52 @@ ingress:
       cert-manager.io/cluster-issuer: letsencrypt-production
       gethomepage.dev/enabled: "true"
     hosts:
-      - host: otbr.impl.nl
+      - host: otbr-a.impl.nl
         paths:
           - path: /
             service:
-              identifier: main
+              identifier: otbr-a
               port: http
     tls:
-      - secretName: otbr.impl.nl
+      - secretName: otbr-a.impl.nl
         hosts:
-          - otbr.impl.nl
+          - otbr-a.impl.nl
+
+  otbr-b:
+    enabled: true
+    className: nginx-internal
+    annotations:
+      external-dns.kubernetes.io/target: ingress-internal.impl.nl
+      external-dns.kubernetes.io/cloudflare-proxied: "false"
+      cert-manager.io/cluster-issuer: letsencrypt-production
+      gethomepage.dev/enabled: "true"
+    hosts:
+      - host: otbr-b.impl.nl
+        paths:
+          - path: /
+            service:
+              identifier: otbr-b
+              port: http
+    tls:
+      - secretName: otbr-b.impl.nl
+        hosts:
+          - otbr-b.impl.nl
 
 persistence:
-  thread:
+  thread-a:
     enabled: true
     type: persistentVolumeClaim
     existingClaim: otbr-data-pvc
-    globalMounts:
-      - path: /var/lib/thread
+    advancedMounts:
+      otbr-a:
+        main:
+          - path: /var/lib/thread
+
+  thread-b:
+    enabled: true
+    type: persistentVolumeClaim
+    existingClaim: otbr-data-pvc-b
+    advancedMounts:
+      otbr-b:
+        main:
+          - path: /var/lib/thread

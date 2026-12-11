@@ -46,6 +46,40 @@ controllers:
             export OTBR_BACKBONE_IF="$IFACE"
             echo "Using OTBR_BACKBONE_IF=$OTBR_BACKBONE_IF"
             exec /init # or whatever entrypoint bnutzer/otbr-tcp uses if /init is not it
+        probes:
+          startup:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /
+                port: 8080
+              initialDelaySeconds: 10
+              periodSeconds: 5
+              failureThreshold: 30
+              timeoutSeconds: 3
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /
+                port: 8080
+              initialDelaySeconds: 15
+              periodSeconds: 10
+              timeoutSeconds: 3
+              failureThreshold: 3
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /
+                port: 8080
+              initialDelaySeconds: 10
+              periodSeconds: 10
+              timeoutSeconds: 3
+              failureThreshold: 3
         resources:
           requests:
             cpu: 50m
@@ -103,6 +137,40 @@ controllers:
             export OTBR_BACKBONE_IF="$IFACE"
             echo "Using OTBR_BACKBONE_IF=$OTBR_BACKBONE_IF"
             exec /init # or whatever entrypoint bnutzer/otbr-tcp uses if /init is not it
+        probes:
+          startup:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /
+                port: 8080
+              initialDelaySeconds: 10
+              periodSeconds: 5
+              failureThreshold: 30
+              timeoutSeconds: 3
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /
+                port: 8080
+              initialDelaySeconds: 15
+              periodSeconds: 10
+              timeoutSeconds: 3
+              failureThreshold: 3
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /
+                port: 8080
+              initialDelaySeconds: 10
+              periodSeconds: 10
+              timeoutSeconds: 3
+              failureThreshold: 3
         resources:
           requests:
             cpu: 50m

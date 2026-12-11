@@ -25,7 +25,7 @@ controllers:
         image:
           repository: nousresearch/hermes-agent
           pullPolicy: IfNotPresent
-          tag: "v1.0.0"
+          tag: "v1.0.1"
         tty: true
         stdin: true
         resources:

@@ -120,7 +120,7 @@ nodes:
               - gateway: 10.10.41.1
   - hostname: node36
     ipAddress: 10.10.41.36
-    controlPlane: true
+    controlPlane: false
     installDisk: /dev/mmcblk0
     networkInterfaces:
       - interface: end0

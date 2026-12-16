@@ -12,7 +12,7 @@ controllers:
       main:
         image:
           repository: oci.trueforge.org/containerforge/bazarr
-          tag: "1.6.3@sha256:e4b80008da40692d168f1a949dd236ecd3a281a623f125dfa09d64a4d10c09b6"
+          tag: "1.6.3@sha256:f626bf5196c9a73dba83bdfedecf889673d82636f7116c510c2d617a11d4f298"
         env:
           TZ: "Europe/Amsterdam"
         securityContext:

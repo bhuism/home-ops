@@ -1,6 +1,8 @@
 controllers:
   main:
     pod:
+      nodeSelector:
+        kubernetes.io/arch: arm64
       securityContext:
         fsGroup: 10000
         fsGroupChangePolicy: "OnRootMismatch"

@@ -12,7 +12,7 @@ spec:
   source:
     chart: ceph-csi-drivers
     repoURL: https://ceph.github.io/ceph-csi-operator
-    targetRevision: 1.1.0
+    targetRevision: 1.1.2
     helm:
       valuesObject:
         operatorConfig:

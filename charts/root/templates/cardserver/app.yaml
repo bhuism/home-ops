@@ -10,7 +10,7 @@ spec:
     namespace: cardserver
   project: default
   source:
-    repoURL: https://github.com/bhuism/cardserver.git
+    repoURL: https://github.com/bhuism/home-ops.git
     path: charts/cardserver
     targetRevision: HEAD
   syncPolicy:

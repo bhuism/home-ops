@@ -1,0 +1,268 @@
+# Default values for cardserver suite of applications.
+# This chart uses the BJW-S helm template library (common) v5:
+# https://bjw-s-labs.github.io/helm-charts/
+
+# -- Global pod-level options applied to all controllers/pods
+defaultPodOptions: {}
+
+# -- Shared configuration for all services via ConfigMap
+configMaps:
+  config:
+    enabled: true
+    data:
+      SPRING_PROFILES_ACTIVE: production
+      REDIS_HOST: redis-stack.redis-stack.svc.cluster.local.
+      REDIS_PORT: "6379"
+      COUCHBASE_HOST: couchbase-main.couchbase.svc.cluster.local.
+      COUCHBASE_BUCKETNAME: cardserver
+      AUTH_ISSUER_URI: https://auth.odee.net/realms/cardserver
+      AUTH_JWK_SET_URI: https://auth.odee.net/realms/cardserver/protocol/openid-connect/certs
+
+# -- Shared secrets for Couchbase authentication
+secrets:
+  credentials:
+    enabled: true
+    stringData:
+      COUCHBASE_USERNAME: cardserver
+      COUCHBASE_PASSWORD: cardserver
+
+# -- Microservice controller definitions
+controllers:
+  aiplayer:
+    enabled: true
+    replicas: 1
+    defaultContainerOptions:
+      securityContext:
+        allowPrivilegeEscalation: false
+        runAsNonRoot: true
+        capabilities:
+          drop:
+            - ALL
+        seccompProfile:
+          type: RuntimeDefault
+      envFrom:
+        - configMapRef:
+            identifier: config
+    containers:
+      app:
+        image:
+          repository: ghcr.io/bhuism/cardserver/aiplayer
+          tag: latest
+          pullPolicy: Always
+        resources: {}
+
+  cdc-publisher-service:
+    enabled: true
+    replicas: 1
+    defaultContainerOptions:
+      securityContext:
+        allowPrivilegeEscalation: false
+        runAsNonRoot: true
+        capabilities:
+          drop:
+            - ALL
+        seccompProfile:
+          type: RuntimeDefault
+      envFrom:
+        - configMapRef:
+            identifier: config
+        - secretRef:
+            identifier: credentials
+    containers:
+      app:
+        image:
+          repository: ghcr.io/bhuism/cardserver/cdc-publisher-service
+          tag: latest
+          pullPolicy: Always
+        resources: {}
+
+  domain-command-service:
+    enabled: true
+    replicas: 1
+    defaultContainerOptions:
+      securityContext:
+        allowPrivilegeEscalation: false
+        runAsNonRoot: true
+        capabilities:
+          drop:
+            - ALL
+        seccompProfile:
+          type: RuntimeDefault
+      envFrom:
+        - configMapRef:
+            identifier: config
+        - secretRef:
+            identifier: credentials
+    containers:
+      app:
+        image:
+          repository: ghcr.io/bhuism/cardserver/domain-command-service
+          tag: latest
+          pullPolicy: Always
+        probes:
+          startup:
+            enabled: true
+            type: HTTP
+            path: /actuator/health/liveness
+            spec:
+              failureThreshold: 30
+              periodSeconds: 10
+          liveness:
+            enabled: true
+            type: HTTP
+            path: /actuator/health/liveness
+          readiness:
+            enabled: true
+            type: HTTP
+            path: /actuator/health/readiness
+        resources: {}
+
+  domain-query-service:
+    enabled: true
+    replicas: 1
+    defaultContainerOptions:
+      securityContext:
+        allowPrivilegeEscalation: false
+        runAsNonRoot: true
+        capabilities:
+          drop:
+            - ALL
+        seccompProfile:
+          type: RuntimeDefault
+      envFrom:
+        - configMapRef:
+            identifier: config
+        - secretRef:
+            identifier: credentials
+    containers:
+      app:
+        image:
+          repository: ghcr.io/bhuism/cardserver/domain-query-service
+          tag: latest
+          pullPolicy: Always
+        probes:
+          startup:
+            enabled: true
+            type: HTTP
+            path: /actuator/health/liveness
+            spec:
+              failureThreshold: 30
+              periodSeconds: 10
+          liveness:
+            enabled: true
+            type: HTTP
+            path: /actuator/health/liveness
+          readiness:
+            enabled: true
+            type: HTTP
+            path: /actuator/health/readiness
+        resources: {}
+
+  gameengine:
+    enabled: true
+    replicas: 1
+    defaultContainerOptions:
+      securityContext:
+        allowPrivilegeEscalation: false
+        runAsNonRoot: true
+        capabilities:
+          drop:
+            - ALL
+        seccompProfile:
+          type: RuntimeDefault
+      envFrom:
+        - configMapRef:
+            identifier: config
+    containers:
+      app:
+        image:
+          repository: ghcr.io/bhuism/cardserver/gameengine
+          tag: latest
+          pullPolicy: Always
+        resources: {}
+
+  sse-stream-service:
+    enabled: true
+    replicas: 1
+    defaultContainerOptions:
+      securityContext:
+        allowPrivilegeEscalation: false
+        runAsNonRoot: true
+        capabilities:
+          drop:
+            - ALL
+        seccompProfile:
+          type: RuntimeDefault
+      envFrom:
+        - configMapRef:
+            identifier: config
+    containers:
+      app:
+        image:
+          repository: ghcr.io/bhuism/cardserver/sse-stream-service
+          tag: latest
+          pullPolicy: Always
+        probes:
+          startup:
+            enabled: true
+            type: HTTP
+            path: /actuator/health/liveness
+            spec:
+              failureThreshold: 30
+              periodSeconds: 10
+          liveness:
+            enabled: true
+            type: HTTP
+            path: /actuator/health/liveness
+          readiness:
+            enabled: true
+            type: HTTP
+            path: /actuator/health/readiness
+        resources: {}
+
+# -- Service definitions for HTTP services
+service:
+  domain-command-service:
+    controller: domain-command-service
+    ports:
+      http:
+        port: 8081
+  domain-query-service:
+    controller: domain-query-service
+    ports:
+      http:
+        port: 8080
+  sse-stream-service:
+    controller: sse-stream-service
+    ports:
+      http:
+        port: 8082
+
+# -- Ingress configuration
+ingress:
+  main:
+    enabled: false
+    className: ""
+    annotations: {}
+    hosts:
+      - host: api2.klaversjassen.nl
+        paths:
+          - path: /api/v1/stream
+            pathType: Prefix
+            service:
+              identifier: sse-stream-service
+              port: http
+          - path: /api/v1/games
+            pathType: Prefix
+            service:
+              identifier: domain-command-service
+              port: http
+          - path: /
+            pathType: Prefix
+            service:
+              identifier: domain-query-service
+              port: http
+    tls:
+      - secretName: api2.klaversjassen.nl
+        hosts:
+          - api2.klaversjassen.nl

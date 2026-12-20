@@ -1,6 +1,6 @@
 #!/bin/sh
 
-kubectl run -i --rm --tty debian2 -n prometheus --overrides='
+kubectl run -i --rm --tty debian2 -n hermes --overrides='
 {
   "apiVersion": "v1",
       "spec": {
@@ -23,7 +23,7 @@ kubectl run -i --rm --tty debian2 -n prometheus --overrides='
         "volumes": [{
           "name":"media",
           "persistentVolumeClaim":{
-		"claimName": "prometheus-prometheus-kube-prometheus-prometheus-db-prometheus-prometheus-kube-prometheus-prometheus-0"
+		"claimName": "hermes-agent"
 	}
         }
         ]

@@ -12,7 +12,7 @@ controllers:
       main:
         image:
           repository: oci.trueforge.org/containerforge/sonarr
-          tag: "5.0.0.3119@sha256:4b6fed64ba958e91939e9bc5a636e81cec6e904006ad1b1570c4de73c7df384e"
+          tag: "5.0.0.3190@sha256:cc249294f0bd34a918df16304f2f78672da36202eb42db025850f97e7364c5f4"
         env:
           TZ: "Europe/Amsterdam"
           SONARR__APP__THEME: "dark"

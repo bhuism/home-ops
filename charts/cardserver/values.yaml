@@ -31,6 +31,7 @@ controllers:
   aiplayer:
     enabled: true
     replicas: 1
+    revisionHistoryLimit: 1
     defaultContainerOptions:
       securityContext:
         allowPrivilegeEscalation: false
@@ -54,6 +55,7 @@ controllers:
   cdc-publisher-service:
     enabled: true
     replicas: 1
+    revisionHistoryLimit: 1
     defaultContainerOptions:
       securityContext:
         allowPrivilegeEscalation: false
@@ -79,6 +81,7 @@ controllers:
   domain-command-service:
     enabled: true
     replicas: 1
+    revisionHistoryLimit: 1
     defaultContainerOptions:
       securityContext:
         allowPrivilegeEscalation: false
@@ -120,6 +123,7 @@ controllers:
   domain-query-service:
     enabled: true
     replicas: 1
+    revisionHistoryLimit: 1
     defaultContainerOptions:
       securityContext:
         allowPrivilegeEscalation: false
@@ -161,6 +165,7 @@ controllers:
   gameengine:
     enabled: true
     replicas: 1
+    revisionHistoryLimit: 1
     defaultContainerOptions:
       securityContext:
         allowPrivilegeEscalation: false
@@ -184,6 +189,7 @@ controllers:
   sse-stream-service:
     enabled: true
     replicas: 1
+    revisionHistoryLimit: 1
     defaultContainerOptions:
       securityContext:
         allowPrivilegeEscalation: false

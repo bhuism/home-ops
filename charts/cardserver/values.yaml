@@ -13,7 +13,7 @@ configMaps:
       SPRING_PROFILES_ACTIVE: production
       REDIS_HOST: redis-stack.redis-stack.svc.cluster.local.
       REDIS_PORT: "6379"
-      COUCHBASE_HOST: couchbase-main.couchbase.svc.cluster.local.
+      COUCHBASE_HOST: couchbase-0.couchbase-main.couchbase.svc.cluster.local,couchbase-1.couchbase-main.couchbase.svc.cluster.local,couchbase-2.couchbase-main.couchbase.svc.cluster.local
       COUCHBASE_BUCKETNAME: cardserver
       AUTH_ISSUER_URI: https://auth.odee.net/realms/cardserver
       AUTH_JWK_SET_URI: https://auth.odee.net/realms/cardserver/protocol/openid-connect/certs
@@ -237,12 +237,12 @@ service:
     controller: domain-query-service
     ports:
       http:
-        port: 8080
+        port: 8082
   sse-stream-service:
     controller: sse-stream-service
     ports:
       http:
-        port: 8082
+        port: 8083
 
 # -- Ingress configuration
 ingress:

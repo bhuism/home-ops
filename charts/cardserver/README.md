@@ -11,9 +11,9 @@ The suite consists of the following components:
 | `aiplayer` | AI Bot Player daemon consuming game moves via Redis | N/A (worker) | N/A |
 | `cdc-publisher-service` | Couchbase Change Data Capture (CDC) publisher to Redis | N/A (worker) | N/A |
 | `domain-command-service` | Reactive command service for mutations and gameplay events | 8081 | Liveness, Readiness, Startup (/actuator/health) |
-| `domain-query-service` | Reactive query service for game status, users, and booms | 8080 | Liveness, Readiness, Startup (/actuator/health) |
+| `domain-query-service` | Reactive query service for game status, users, and booms | 8082 | Liveness, Readiness, Startup (/actuator/health) |
 | `gameengine` | Core game rules and engine daemon | N/A (worker) | N/A |
-| `sse-stream-service` | Server-Sent Events (SSE) streaming service for live game updates | 8082 | Liveness, Readiness, Startup (/actuator/health) |
+| `sse-stream-service` | Server-Sent Events (SSE) streaming service for live game updates | 8083 | Liveness, Readiness, Startup (/actuator/health) |
 
 ## Dependencies
 

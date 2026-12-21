@@ -17,6 +17,7 @@ spec:
       valuesObject:
         controller:
           name: nginx-external
+          allowSnippetAnnotations: true
           replicaCount: 3
           minAvailable: 1
           revisionHistoryLimit: 1

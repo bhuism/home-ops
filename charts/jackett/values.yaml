@@ -5,7 +5,7 @@ controllers:
         image:
           pullPolicy: IfNotPresent
           repository: linuxserver/jackett
-          tag: "0.25.232"
+          tag: "0.25.242"
 service:
   main:
     controller: main

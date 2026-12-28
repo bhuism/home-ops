@@ -51,6 +51,9 @@ spec:
 
         kubeProxyReplacement: true
 
+        gatewayAPI:
+          enabled: true
+
         routingMode: native
         ipv4NativeRoutingCIDR: 10.244.0.0/16
 

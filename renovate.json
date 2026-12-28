@@ -42,6 +42,16 @@
         "major"
       ],
       "dependencyDashboardApproval": false
+    },
+    {
+      "description": "Keep Gateway API CRDs below v1.7.0",
+      "matchManagers": [
+        "argocd"
+      ],
+      "matchPackageNames": [
+        "https://github.com/kubernetes-sigs/gateway-api.git"
+      ],
+      "allowedVersions": "<1.7.0"
     }
   ]
 }

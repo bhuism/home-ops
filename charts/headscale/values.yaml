@@ -121,7 +121,7 @@ controllers:
         image:
           pullPolicy: IfNotPresent
           repository: ghcr.io/juanfont/headscale
-          tag: "v0.29.8"
+          tag: "v0.29.9"
         probes:
           liveness:
             enabled: true

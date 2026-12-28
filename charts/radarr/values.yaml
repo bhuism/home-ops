@@ -12,7 +12,7 @@ controllers:
       main:
         image:
           repository: oci.trueforge.org/containerforge/radarr
-          tag: "7.1.1.11035@sha256:c4a0fd9d86d0262241badf9366ae0830b791c2c0a4abb95e41bb71a66e509d93"
+          tag: "7.2.0.11156@sha256:1cad1dd18bcb9d7dc25955c3b39b0b3693bd7776faef583cb8c0900aa401a7a5"
         env:
           TZ: "Europe/Amsterdam"
           RADARR__APP__THEME: "dark"

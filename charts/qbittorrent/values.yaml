@@ -31,7 +31,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/home-operations/qbittorrent
-          tag: "5.3.1"
+          tag: "5.3.2"
         env:
           TZ: "Europe/Amsterdam"
         securityContext:
@@ -48,7 +48,7 @@ controllers:
         dependsOn: main
         image:
           repository: ghcr.io/qdm12/gluetun
-          tag: "v3.41.3"
+          tag: "v3.41.4"
         env:
           TZ: "Europe/Amsterdam"
           VPN_SERVICE_PROVIDER: nordvpn
